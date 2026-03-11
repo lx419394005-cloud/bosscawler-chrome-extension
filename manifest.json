@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "BossCawler",
+  "version": "0.1.0",
+  "description": "在你手动浏览 BOSS 直聘时，自动采集记录职务",
+  "icons": {
+    "16": "assets/spider-16.png",
+    "32": "assets/spider-32.png",
+    "48": "assets/spider-48.png",
+    "128": "assets/spider-128.png"
+  },
+  "permissions": [
+    "storage",
+    "downloads",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.zhipin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.zhipin.com/web/geek/jobs*",
+        "https://www.zhipin.com/job_detail/*"
+      ],
+      "js": [
+        "page-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.zhipin.com/web/geek/jobs*",
+        "https://www.zhipin.com/job_detail/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "BossCawler",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/spider-16.png",
+      "32": "assets/spider-32.png",
+      "48": "assets/spider-48.png"
+    }
+  }
+}

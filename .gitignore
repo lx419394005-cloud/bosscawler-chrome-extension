@@ -1,0 +1,14 @@
+# macOS metadata
+.DS_Store
+.AppleDouble
+._*
+
+# Common temp files
+*.log
+*.tmp
+*.swp
+
+# Build/test leftovers
+coverage/
+dist/
+tmp/
