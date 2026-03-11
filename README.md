@@ -6,6 +6,7 @@
 <p align="center">BOSS 直聘职位接口采集 Chrome 扩展</p>
 
 ## 简介
+因为严苛的拦截,我只好些成一个半自动的chrome插件了.
 BossCawler 是一个被动采集扩展：在你正常浏览 BOSS 直聘时，拦截页面自身的 `joblist/detail` 接口，按关键词分组保存 `raw + extracted` 数据，并支持手动导出 JSON。
 
 ## 主要能力
@@ -24,26 +25,3 @@ BossCawler 是一个被动采集扩展：在你正常浏览 BOSS 直聘时，拦
 2. 开启开发者模式
 3. 点击「加载已解压的扩展程序」
 4. 选择本目录 `chrome_extension`
-
-## 图标
-- 扩展图标资源位于 `assets/spider-*.png`。
-- 如需重新生成透明 Q 版蜘蛛图标：
-  - `node tools/generate_spider_icons.mjs`
-
-## 目录结构
-```text
-chrome_extension/
-├── manifest.json
-├── background.js
-├── content.js
-├── page-hook.js
-├── popup.html
-├── popup.css
-├── popup.js
-├── shared/
-│   └── recorder-core.js
-├── assets/
-│   └── spider-*.png
-└── tools/
-    └── generate_spider_icons.mjs
-```
