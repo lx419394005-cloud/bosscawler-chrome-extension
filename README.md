@@ -6,7 +6,7 @@
 <p align="center">BOSS 直聘职位接口采集 Chrome 扩展</p>
 
 ## 简介
-因为严苛的拦截,我只好些成一个半自动的chrome插件了.
+因为严苛的拦截,我只好写成一个半自动的chrome插件了.
 BossCawler 是一个被动采集扩展：在你正常浏览 BOSS 直聘时，拦截页面自身的 `joblist/detail` 接口，按关键词分组保存 `raw + extracted` 数据，并支持手动导出 JSON。
 
 ## 主要能力
