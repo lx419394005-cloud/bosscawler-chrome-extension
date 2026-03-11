@@ -4,6 +4,20 @@
 
 <h1 align="center">BossCawler</h1>
 <p align="center">BOSS 直聘职位接口采集 Chrome 扩展</p>
+<p align="center">
+  <a href="https://github.com/lx419394005-cloud/bosscawler-chrome-extension/actions">
+    <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/lx419394005-cloud/bosscawler-chrome-extension/ci.yml?label=CI&style=for-the-badge" />
+  </a>
+  <a href="https://github.com/lx419394005-cloud/bosscawler-chrome-extension/blob/main/LICENSE">
+    <img alt="license" src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" />
+  </a>
+  <a href="https://github.com/lx419394005-cloud/bosscawler-chrome-extension/releases">
+    <img alt="downloads" src="https://img.shields.io/github/downloads/lx419394005-cloud/bosscawler-chrome-extension/total?label=downloads&style=for-the-badge" />
+  </a>
+  <a href="https://github.com/lx419394005-cloud/bosscawler-chrome-extension/releases">
+    <img alt="release" src="https://img.shields.io/github/v/release/lx419394005-cloud/bosscawler-chrome-extension?label=release&style=for-the-badge" />
+  </a>
+</p>
 
 ## 简介
 因为严苛的拦截,我只好写成一个半自动的chrome插件了.

@@ -25,9 +25,36 @@ async function sendMessage(message) {
   return chrome.runtime.sendMessage(message);
 }
 
-async function queryActiveBossPageContext() {
+async function queryActiveTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id || !tab.url || !tab.url.includes('zhipin.com')) {
+  return tab || null;
+}
+
+function isZhipinUrl(urlString) {
+  if (!urlString) return false;
+  try {
+    const { hostname } = new URL(urlString);
+    return hostname === 'zhipin.com' || hostname.endsWith('.zhipin.com');
+  } catch (_error) {
+    return false;
+  }
+}
+
+function notifyRequiresZhipinPage() {
+  const tip = '请先打开 zhipin.com 页面，再开始采集。';
+  alert(tip);
+}
+
+async function ensureCanEnableCapture() {
+  const tab = await queryActiveTab();
+  if (tab?.id && isZhipinUrl(tab.url)) return true;
+  notifyRequiresZhipinPage();
+  return false;
+}
+
+async function queryActiveBossPageContext() {
+  const tab = await queryActiveTab();
+  if (!tab?.id || !isZhipinUrl(tab.url)) {
     return { keyword: '' };
   }
 
@@ -53,8 +80,8 @@ async function syncPageContext() {
 }
 
 async function reloadActiveBossTab() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id || !tab.url || !tab.url.includes('zhipin.com')) {
+  const tab = await queryActiveTab();
+  if (!tab?.id || !isZhipinUrl(tab.url)) {
     return;
   }
 
@@ -197,6 +224,8 @@ async function refresh() {
 
 async function setEnabled(nextEnabled) {
   if (nextEnabled) {
+    const canEnable = await ensureCanEnableCapture();
+    if (!canEnable) return;
     await reloadActiveBossTab();
   }
 
